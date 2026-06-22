@@ -1,0 +1,1055 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PyTorch Forge — 4 Day Sprint for SanDisk</title>
+<style>
+:root{
+--bg: #0d1117;
+--bg-panel: #131922;
+--bg-code: #0a0e14;
+--border: #1f2937;
+--border-soft: #1a2230;
+--text: #d6dde5;
+--text-dim: #8190a3;
+--text-faint: #4d5b6e;
+--orange: #ff8c42;
+--orange-dim: #c4691f;
+--teal: #4fd1c5;
+--teal-dim: #2c8f86;
+--red: #ff6b6b;
+--yellow: #f0c674;
+--purple: #b388ff;
+--mono: 'JetBrains Mono','SF Mono',Consolas,Monaco,monospace;
+--sans: -apple-system,BlinkMacSystemFont,'Inter',Segoe UI,sans-serif;
+}
+*{box-sizing:border-box; margin:0; padding:0;}
+html{scroll-behavior:smooth;}
+body{
+background:var(--bg);
+color:var(--text);
+font-family:var(--sans);
+line-height:1.6;
+font-size:15px;
+}
+
+/* ===== TOP BAR ===== */
+.topbar{
+position:sticky; top:0; z-index:100;
+background:rgba(13,17,23,0.92);
+backdrop-filter:blur(10px);
+border-bottom:1px solid var(--border);
+padding:0 24px;
+display:flex; align-items:center; justify-content:space-between;
+height:54px;
+}
+.topbar .brand{
+font-family:var(--mono);
+font-size:13px;
+color:var(--orange);
+font-weight:600;
+letter-spacing:0.5px;
+display:flex; align-items:center; gap:8px;
+}
+.brand .dot{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal);}
+.topnav{display:flex; gap:4px;}
+.topnav a{
+font-family:var(--mono);
+font-size:12px;
+color:var(--text-dim);
+text-decoration:none;
+padding:6px 12px;
+border-radius:4px;
+transition:all .15s;
+border:1px solid transparent;
+}
+.topnav a:hover{color:var(--text); border-color:var(--border-soft); background:var(--bg-panel);}
+
+/* ===== HERO ===== */
+.hero{
+padding:64px 24px 48px;
+max-width:920px;
+margin:0 auto;
+border-bottom:1px solid var(--border);
+}
+.hero .eyebrow{
+font-family:var(--mono);
+font-size:11px;
+color:var(--teal);
+text-transform:uppercase;
+letter-spacing:2px;
+margin-bottom:16px;
+display:flex; align-items:center; gap:10px;
+}
+.hero .eyebrow::before{content:"//"; color:var(--text-faint);}
+.hero h1{
+font-size:38px;
+font-weight:700;
+letter-spacing:-0.5px;
+line-height:1.15;
+margin-bottom:18px;
+color:#fff;
+}
+.hero h1 span{color:var(--orange);}
+.hero p.lede{
+font-size:16px;
+color:var(--text-dim);
+max-width:680px;
+margin-bottom:28px;
+}
+.hero .stats{
+display:flex; gap:0;
+border:1px solid var(--border);
+border-radius:8px;
+overflow:hidden;
+margin-bottom:8px;
+}
+.stat{
+flex:1;
+padding:16px 18px;
+border-right:1px solid var(--border);
+background:var(--bg-panel);
+}
+.stat:last-child{border-right:none;}
+.stat .num{font-family:var(--mono); font-size:22px; font-weight:700; color:var(--orange);}
+.stat .label{font-size:11px; color:var(--text-faint); text-transform:uppercase; letter-spacing:0.5px; margin-top:4px;}
+
+/* ===== GOAL BANNER ===== */
+.goal-banner{
+max-width:920px; margin:28px auto 0;
+background:linear-gradient(135deg, rgba(255,140,66,0.08), rgba(79,209,197,0.05));
+border:1px solid var(--border-soft);
+border-left:3px solid var(--orange);
+border-radius:6px;
+padding:16px 20px;
+font-size:13.5px;
+color:var(--text-dim);
+}
+.goal-banner b{color:var(--text);}
+.goal-banner code{color:var(--teal); font-family:var(--mono); font-size:12.5px;}
+
+/* ===== LAYOUT ===== */
+.wrap{max-width:920px; margin:0 auto; padding:0 24px;}
+
+/* ===== DAY HEADER ===== */
+.day{padding-top:56px;}
+.day-header{
+display:flex; align-items:baseline; gap:16px;
+margin-bottom:8px;
+padding-bottom:20px;
+border-bottom:2px solid var(--border-soft);
+}
+.day-num{
+font-family:var(--mono);
+font-size:13px;
+color:var(--bg);
+background:var(--orange);
+padding:3px 10px;
+border-radius:4px;
+font-weight:700;
+letter-spacing:0.5px;
+}
+.day-header h2{font-size:24px; color:#fff; font-weight:700;}
+.day-sub{font-size:13.5px; color:var(--text-dim); margin:10px 0 0; max-width:700px;}
+.day-meta{
+font-family:var(--mono); font-size:11.5px; color:var(--text-faint);
+margin-top:10px; display:flex; gap:18px;
+}
+.day-meta span{display:flex; align-items:center; gap:6px;}
+
+/* ===== SECTION ===== */
+.section{margin-top:36px;}
+.section h3{
+font-size:17px; color:var(--teal); font-weight:600;
+margin-bottom:6px;
+display:flex; align-items:center; gap:8px;
+}
+.section h3 .tag{
+font-family:var(--mono); font-size:10px; color:var(--bg);
+background:var(--teal); padding:2px 7px; border-radius:3px; font-weight:700;
+}
+.section h3.gap .tag{background:var(--red); color:#fff;}
+.section h3.gap{color:var(--red);}
+.section > p{font-size:14px; color:var(--text-dim); margin-bottom:14px; max-width:700px;}
+
+/* ===== KEY TERMS ===== */
+.terms-grid{
+display:grid; grid-template-columns:1fr 1fr; gap:10px;
+margin:14px 0;
+}
+@media(max-width:680px){.terms-grid{grid-template-columns:1fr;}}
+.term{
+background:var(--bg-panel);
+border:1px solid var(--border);
+border-radius:6px;
+padding:12px 14px;
+}
+.term .name{
+font-family:var(--mono); font-size:12.5px; color:var(--orange);
+font-weight:700; margin-bottom:4px;
+}
+.term .def{font-size:12.5px; color:var(--text-dim); line-height:1.5;}
+
+/* ===== CODE BLOCKS ===== */
+.code-block{
+background:var(--bg-code);
+border:1px solid var(--border);
+border-radius:8px;
+margin:16px 0;
+overflow:hidden;
+}
+.code-head{
+display:flex; align-items:center; justify-content:space-between;
+padding:8px 14px;
+background:#0e1420;
+border-bottom:1px solid var(--border);
+font-family:var(--mono); font-size:11px; color:var(--text-faint);
+}
+.code-head .fname{display:flex; align-items:center; gap:8px;}
+.code-head .dots{display:flex; gap:5px;}
+.code-head .dots span{width:8px;height:8px;border-radius:50%;background:#2a3340;}
+.code-block pre{
+padding:16px 18px;
+overflow-x:auto;
+font-family:var(--mono);
+font-size:12.5px;
+line-height:1.65;
+}
+.code-block code{font-family:var(--mono); color:var(--text);}
+.c-kw{color:#ff7eb6;}
+.c-fn{color:#82aaff;}
+.c-str{color:#c3e88d;}
+.c-com{color:var(--text-faint); font-style:italic;}
+.c-num{color:var(--yellow);}
+.c-cls{color:var(--teal);}
+
+/* ===== CALLOUTS ===== */
+.callout{
+border-radius:6px; padding:13px 16px; margin:14px 0;
+font-size:13px; border-left:3px solid;
+}
+.callout.warn{background:rgba(255,107,107,0.07); border-color:var(--red); color:#e8b4b4;}
+.callout.tip{background:rgba(79,209,197,0.07); border-color:var(--teal); color:#a8e0db;}
+.callout.bridge{background:rgba(179,136,255,0.07); border-color:var(--purple); color:#cdb8f5;}
+.callout b{color:inherit; opacity:1;}
+.callout .lbl{
+font-family:var(--mono); font-size:10px; text-transform:uppercase;
+letter-spacing:1px; font-weight:700; display:block; margin-bottom:5px; opacity:0.85;
+}
+
+/* ===== TABLES ===== */
+table.cmp{
+width:100%; border-collapse:collapse; margin:14px 0;
+font-size:12.5px; border:1px solid var(--border); border-radius:6px; overflow:hidden;
+}
+table.cmp th{
+background:var(--bg-panel); color:var(--orange); text-align:left;
+padding:9px 12px; font-family:var(--mono); font-size:11px; text-transform:uppercase;
+letter-spacing:0.5px; border-bottom:1px solid var(--border);
+}
+table.cmp td{
+padding:9px 12px; border-bottom:1px solid var(--border-soft); color:var(--text-dim);
+}
+table.cmp tr:last-child td{border-bottom:none;}
+table.cmp td.k{color:var(--teal); font-family:var(--mono); font-weight:600;}
+
+/* ===== CHECKLIST ===== */
+.checklist{list-style:none; margin:14px 0;}
+.checklist li{
+display:flex; gap:10px; padding:8px 0;
+border-bottom:1px solid var(--border-soft);
+font-size:13.5px; color:var(--text-dim);
+}
+.checklist li:last-child{border-bottom:none;}
+.checklist li::before{
+content:"▸"; color:var(--orange); font-weight:700; flex-shrink:0;
+}
+.checklist li b{color:var(--text);}
+
+/* ===== EXERCISE BOX ===== */
+.exercise{
+background:var(--bg-panel); border:1px solid var(--orange-dim);
+border-radius:8px; padding:18px 20px; margin:18px 0;
+}
+.exercise .ex-head{
+font-family:var(--mono); font-size:11px; color:var(--orange);
+text-transform:uppercase; letter-spacing:1px; font-weight:700;
+margin-bottom:10px; display:flex; align-items:center; gap:8px;
+}
+.exercise .ex-head::before{content:"⚡";}
+.exercise p{font-size:13.5px; color:var(--text-dim); margin-bottom:8px;}
+.exercise ul{margin:8px 0 0 18px; font-size:13px; color:var(--text-dim);}
+.exercise li{margin-bottom:4px;}
+
+/* ===== DAY DIVIDER ===== */
+.day-end{
+margin:48px 0 0; padding:20px; text-align:center;
+border-top:1px dashed var(--border-soft);
+font-family:var(--mono); font-size:11.5px; color:var(--text-faint);
+}
+
+/* ===== INTERVIEW Q ===== */
+.qa{
+background:var(--bg-panel); border:1px solid var(--border);
+border-radius:6px; padding:14px 16px; margin:10px 0;
+}
+.qa .q{font-size:13.5px; color:var(--yellow); font-weight:600; margin-bottom:6px;}
+.qa .q::before{content:"Q: "; color:var(--text-faint);}
+.qa .a{font-size:13px; color:var(--text-dim);}
+.qa .a::before{content:"A: "; color:var(--teal); font-weight:600;}
+
+/* ===== FOOTER ===== */
+.forge-footer{
+max-width:920px; margin:60px auto 40px; padding:0 24px;
+text-align:center; color:var(--text-faint); font-size:12px; font-family:var(--mono);
+}
+
+/* ===== TOC SIDEBAR (collapsible on mobile via details) ===== */
+.toc-strip{
+max-width:920px; margin:24px auto 0; padding:0 24px;
+display:flex; flex-wrap:wrap; gap:8px;
+}
+.toc-strip a{
+font-family:var(--mono); font-size:11.5px; color:var(--text-dim);
+background:var(--bg-panel); border:1px solid var(--border);
+padding:6px 12px; border-radius:5px; text-decoration:none;
+transition:all .15s;
+}
+.toc-strip a:hover{border-color:var(--orange); color:var(--orange);}
+
+code.inline{
+font-family:var(--mono); background:var(--bg-code); color:var(--teal);
+padding:1px 6px; border-radius:4px; font-size:0.9em; border:1px solid var(--border-soft);
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+<div class="brand"><span class="dot"></span>pytorch-forge.sandisk-prep</div>
+<div class="topnav">
+<a href="#day1">Day 1</a>
+<a href="#day2">Day 2</a>
+<a href="#day3">Day 3</a>
+<a href="#day4">Day 4</a>
+<a href="#terms">Glossary</a>
+</div>
+</div>
+
+<div class="hero">
+<div class="eyebrow">4-day intensive — write &amp; debug PyTorch code</div>
+<h1>PyTorch Forge<br><span>for the SanDisk interview</span></h1>
+<p class="lede">You don't need PyTorch theory — you already think in tensors conceptually from ICPA's transformer stack. You need the <b>mechanics</b>: tensors, autograd, <code class="inline">nn.Module</code>, training loops, and how a trained model actually gets served at 10K+ QPS in a Go/GCP shop. That last part is the real gap nobody's told you about.</p>
+<div class="stats">
+<div class="stat"><div class="num">4</div><div class="label">Days</div></div>
+<div class="stat"><div class="num">23</div><div class="label">Core Concepts</div></div>
+<div class="stat"><div class="num">12</div><div class="label">Runnable Labs</div></div>
+<div class="stat"><div class="num">1</div><div class="label">Serving Layer</div></div>
+</div>
+</div>
+
+<div class="goal-banner">
+<b>Why this order:</b> Days 1–2 build the PyTorch mental model from first principles (tensors → autograd → nn.Module → training loop). Day 3 covers what interviewers actually probe (debugging, data pipelines, transfer learning — closing your flagged ML-fundamentals gap). Day 4 is the part most "learn PyTorch" guides skip entirely: <code>taking a trained model to 10K+ QPS</code> — batching, quantization, ONNX, TorchServe/Triton, and the Go-service integration pattern you'll actually live in at SanDisk.
+</div>
+
+<div class="toc-strip">
+<a href="#day1">① Tensors &amp; Autograd</a>
+<a href="#day2">② nn.Module &amp; Training</a>
+<a href="#day3">③ Debugging &amp; Real Data</a>
+<a href="#day4">④ Serving at 10K QPS</a>
+<a href="#terms">Full Glossary</a>
+<a href="#gaps">Gap Checklist</a>
+</div>
+
+<div class="wrap day" id="day1">
+<div class="day-header">
+<span class="day-num">DAY 1</span>
+<h2>Tensors, Autograd &amp; The Mental Model</h2>
+</div>
+<p class="day-sub">Goal: stop thinking in NumPy, start thinking in PyTorch. By tonight you should be able to explain — and code from memory — how a tensor flows forward and how gradients flow backward.</p>
+<div class="day-meta">
+<span>⏱ ~5-6 hrs</span>
+<span>🎯 Outcome: write a manual gradient descent loop with zero <code class="inline">nn</code> module</span>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> Tensors are NumPy arrays with two superpowers</h3>
+<p>A <code class="inline">torch.Tensor</code> is fundamentally a NumPy-like n-dimensional array, but with (1) GPU/accelerator placement and (2) a built-in computation graph for automatic differentiation. Everything else in PyTorch is built on this.</p>
+<div class="code-block">
+<div class="code-head"><div class="fname">🐍 tensors_basics.py</div><div class="dots"><span></span><span></span><span></span></div></div>
+<pre><code><span class="c-kw">import</span> torch
+
+<span class="c-com"># creation — these four cover 90% of real usage</span>
+a = torch.tensor([<span class="c-num">1.0</span>, <span class="c-num">2.0</span>, <span class="c-num">3.0</span>]) <span class="c-com"># from data</span>
+b = torch.zeros(<span class="c-num">3</span>, <span class="c-num">4</span>) <span class="c-com"># shape (3,4)</span>
+c = torch.randn(<span class="c-num">2</span>, <span class="c-num">3</span>) <span class="c-com"># normal dist init</span>
+d = torch.arange(<span class="c-num">0</span>, <span class="c-num">10</span>, <span class="c-num">2</span>) <span class="c-com"># like range()</span>
+
+<span class="c-com"># the THREE things you must always know about a tensor</span>
+<span class="c-fn">print</span>(a.shape) <span class="c-com"># torch.Size([3]) — dimensions</span>
+<span class="c-fn">print</span>(a.dtype) <span class="c-com"># torch.float32 — default for nn ops</span>
+<span class="c-fn">print</span>(a.device) <span class="c-com"># cpu or cuda:0 — WHERE it lives</span>
+
+<span class="c-com"># device placement — the #1 source of runtime bugs</span>
+device = torch.device(<span class="c-str">"cuda"</span> <span class="c-kw">if</span> torch.cuda.is_available() <span class="c-kw">else</span> <span class="c-str">"cpu"</span>)
+a = a.to(device) <span class="c-com"># tensors on different devices CANNOT interact — RuntimeError</span></code></pre>
+</div>
+<div class="callout warn">
+<span class="lbl">Interview trap</span>
+"Mismatched device" errors (<code class="inline">tensor on cuda vs cpu</code>) are the single most common PyTorch bug in real code review. If asked to debug PyTorch code live, check device placement first, dtype mismatch second, shape mismatch third.
+</div>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> Shape manipulation — this is where most bugs live</h3>
+<p>Production model bugs are overwhelmingly shape bugs. Know these cold — you'll use them every single day.</p>
+<table class="cmp">
+<tr><th>Op</th><th>What it does</th><th>Gotcha</th></tr>
+<tr><td class="k">.view(a,b)</td><td>Reshape, no copy</td><td>Requires contiguous memory — fails after some ops like <code class="inline">.transpose()</code></td></tr>
+<tr><td class="k">.reshape(a,b)</td><td>Reshape, copies if needed</td><td>Safer default than <code class="inline">.view()</code> — use this unless you specifically need the no-copy guarantee</td></tr>
+<tr><td class="k">.squeeze()</td><td>Remove dims of size 1</td><td><code class="inline">(1,3,1,4)</code> → <code class="inline">(3,4)</code></td></tr>
+<tr><td class="k">.unsqueeze(dim)</td><td>Add a dim of size 1</td><td>Used constantly to add batch dim: <code class="inline">x.unsqueeze(0)</code></td></tr>
+<tr><td class="k">.permute(dims)</td><td>Reorder dims (any order)</td><td>Unlike transpose, can reorder 3+ dims at once</td></tr>
+<tr><td class="k">.transpose(d1,d2)</td><td>Swap two dims</td><td>Breaks contiguity → <code class="inline">.view()</code> will fail after this</td></tr>
+<tr><td class="k">broadcasting</td><td>Auto-expand shapes for ops</td><td>(3,1) + (1,4) → (3,4). Silent bugs if shapes broadcast unintentionally</td></tr>
+</table>
+<div class="exercise">
+<div class="ex-head">Lab 1.1 — Shape gymnastics</div>
+<p>Run this and predict each shape <i>before</i> printing it. This single habit prevents 80% of the shape bugs you'll hit later.</p>
+<div class="code-block">
+<div class="code-head"><div class="fname">🐍 lab1_shapes.py</div><div class="dots"><span></span><span></span><span></span></div></div>
+<pre><code>x = torch.randn(<span class="c-num">32</span>, <span class="c-num">10</span>) <span class="c-com"># batch_size=32, features=10</span>
+x = x.unsqueeze(<span class="c-num">1</span>) <span class="c-com"># predict shape, then check</span>
+x = x.view(<span class="c-num">32</span>, <span class="c-num">2</span>, <span class="c-num">5</span>) <span class="c-com"># predict shape, then check</span>
+y = torch.randn(<span class="c-num">5</span>)
+z = x + y <span class="c-com"># does this broadcast? to what shape?</span></code></pre>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> Autograd: the actual heart of PyTorch</h3>
+<p>This is the concept interviewers probe hardest, because it's the thing that separates "I used PyTorch" from "I understand PyTorch." Every tensor with <code class="inline">requires_grad=True</code> builds a dynamic computation graph as operations happen. Calling <code class="inline">.backward()</code> walks that graph in reverse, applying the chain rule automatically.</p>
+<div class="code-block">
+<div class="code-head"><div class="fname">🐍 autograd_core.py</div><div class="dots"><span></span><span></span><span></span></div></div>
+<pre><code>x = torch.tensor(<span class="c-num">2.0</span>, requires_grad=<span class="c-kw">True</span>)
+y = torch.tensor(<span class="c-num">3.0</span>, requires_grad=<span class="c-kw">True</span>)
+
+z = x**<span class="c-num">2</span> + y**<span class="c-num">3</span> <span class="c-com"># z = x² + y³, builds graph as it runs</span>
+z.backward() <span class="c-com"># walks graph backward, computes ∂z/∂x and ∂z/∂y</span>
+
+<span class="c-fn">print</span>(x.grad) <span class="c-com"># 4.0 (∂z/∂x = 2x = 2*2)</span>
+<span class="c-fn">print</span>(y.grad) <span class="c-com"># 27.0 (∂z/∂y = 3y² = 3*9)</span>
+
+<span class="c-com"># CRITICAL: gradients ACCUMULATE by default — must zero them</span>
+x.grad.zero_() <span class="c-com"># or optimizer.zero_grad() in real training loops</span>
+
+<span class="c-com"># detach from graph when you don't want gradient tracking</span>
+<span class="c-kw">with</span> torch.no_grad():
+<span class="c-com"># used for inference / eval — saves memory, no graph built</span>
+pred = x * <span class="c-num">2</span></code></pre>
+</div>
+<div class="callout tip">
+<span class="lbl">Mental model</span>
+Think of autograd like a tape recorder. Forward pass = recording every op onto a tape (the graph). <code class="inline">.backward()</code> = playing the tape backward, applying chain rule at each step. <code class="inline">torch.no_grad()</code> = turn the recorder off entirely (inference mode).
+</div>
+<div class="qa">
+<div class="q">Why do gradients accumulate instead of resetting automatically?</div>
+<div class="a">It enables gradient accumulation across multiple mini-batches (useful when batch size is memory-constrained) and supports multiple backward passes through shared subgraphs (e.g. multi-task losses). The tradeoff is you must remember to call <code class="inline">zero_grad()</code> — forgetting it is a classic bug that causes loss to behave erratically.</div>
+</div>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> Manual gradient descent — no nn.Module, no optimizer</h3>
+<p>Before you're allowed to use <code class="inline">nn.Linear</code> or <code class="inline">optim.Adam</code>, build linear regression with raw tensors. This is the single best exercise for cementing the autograd mental model — and a very common "can you actually code, not just call APIs" interview probe.</p>
+<div class="exercise">
+<div class="ex-head">Lab 1.2 — Linear regression from scratch</div>
+<div class="code-block">
+<div class="code-head"><div class="fname">🐍 lab2_manual_gd.py</div><div class="dots"><span></span><span></span><span></span></div></div>
+<pre><code><span class="c-kw">import</span> torch
+
+<span class="c-com"># fake data: y = 3x + 2 + noise</span>
+torch.manual_seed(<span class="c-num">0</span>)
+X = torch.randn(<span class="c-num">100</span>, <span class="c-num">1</span>)
+y = <span class="c-num">3</span> * X + <span class="c-num">2</span> + <span class="c-num">0.1</span> * torch.randn(<span class="c-num">100</span>, <span class="c-num">1</span>)
+
+<span class="c-com"># params we're learning — note requires_grad=True</span>
+w = torch.randn(<span class="c-num">1</span>, requires_grad=<span class="c-kw">True</span>)
+b = torch.randn(<span class="c-num">1</span>, requires_grad=<span class="c-kw">True</span>)
+lr = <span class="c-num">0.1</span>
+
+<span class="c-kw">for</span> epoch <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">100</span>):
+y_pred = X @ w + b <span class="c-com"># forward pass</span>
+loss = ((y_pred - y) ** <span class="c-num">2</span>).mean() <span class="c-com"># MSE loss</span>
+
+loss.backward() <span class="c-com"># compute gradients</span>
+
+<span class="c-kw">with</span> torch.no_grad(): <span class="c-com"># manual param update — no graph tracking here</span>
+w -= lr * w.grad
+b -= lr * b.grad
+
+w.grad.zero_() <span class="c-com"># MUST zero, or grads accumulate wrongly</span>
+b.grad.zero_()
+
+<span class="c-kw">if</span> epoch % <span class="c-num">20</span> == <span class="c-num">0</span>:
+<span class="c-fn">print</span>(<span class="c-str">f"epoch {epoch}, loss {loss.item():.4f}, w={w.item():.2f}, b={b.item():.2f}"</span>)</code></pre>
+</div>
+<p><b>Why this matters:</b> every <code class="inline">nn.Module</code> + <code class="inline">optim.Adam</code> training loop you'll ever write is this exact pattern with more abstraction layered on. If you understand this loop, you understand 80% of PyTorch training mechanics.</p>
+</div>
+</div>
+
+<div class="section">
+<h3 class="gap"><span class="tag">GAP</span> CPU vs GPU vs accelerator reality check</h3>
+<p>You're coming from an AWS/Azure background — flag this explicitly since SanDisk's stack is GCP. The PyTorch device API is cloud-agnostic, but the underlying provisioning differs.</p>
+<table class="cmp">
+<tr><th>Concept</th><th>AWS equivalent</th><th>GCP equivalent</th></tr>
+<tr><td class="k">GPU compute instance</td><td>EC2 P3/P4/G5 (V100/A100/A10G)</td><td>Compute Engine with A100/L4/H100 GPUs, or GKE node pools with GPU</td>
+</tr>
+<tr><td class="k">Managed training</td><td>SageMaker</td><td>Vertex AI Training</td></tr>
+<tr><td class="k">Spot/preemptible GPUs</td><td>EC2 Spot Instances</td><td>Preemptible/Spot VMs — different eviction notice window (30s vs 2min)</td></tr>
+<tr><td class="k">torch device string</td><td colspan="2">Identical either way: <code class="inline">torch.device("cuda")</code> — PyTorch itself doesn't care about cloud provider</td></tr>
+</table>
+</div>
+
+<div class="day-end">— END DAY 1 — checkpoint: can you write Lab 1.2 from memory in under 10 minutes? —</div>
+</div>
+<div class="wrap day" id="day2">
+<div class="day-header">
+<span class="day-num">DAY 2</span>
+<h2>nn.Module, Optimizers &amp; The Real Training Loop</h2>
+</div>
+<p class="day-sub">Goal: go from "I can hand-roll gradient descent" to "I can build and train an actual neural network the way production code does it" — with all the abstractions you'll see in any PyTorch codebase.</p>
+<div class="day-meta">
+<span>⏱ ~6 hrs</span>
+<span>🎯 Outcome: train an MLP classifier end-to-end, save/load it, and explain every line</span>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> nn.Module — the building block of everything</h3>
+<p>Every model in PyTorch — from a 2-layer MLP to GPT — is an <code class="inline">nn.Module</code> subclass. It bundles parameters (weights) with the forward computation, and autograd handles the rest automatically.</p>
+<div class="code-block">
+<div class="code-head"><div class="fname">🐍 nn_module_basics.py</div><div class="dots"><span></span><span></span><span></span></div></div>
+<pre><code><span class="c-kw">import</span> torch.nn <span class="c-kw">as</span> nn
+
+<span class="c-kw">class</span> <span class="c-cls">MLP</span>(nn.Module):
+<span class="c-kw">def</span> <span class="c-fn">__init__</span>(<span class="c-kw">self</span>, in_dim, hidden_dim, out_dim):
+<span class="c-fn">super</span>().__init__() <span class="c-com"># ALWAYS call this first</span>
+<span class="c-kw">self</span>.fc1 = nn.Linear(in_dim, hidden_dim)
+<span class="c-kw">self</span>.relu = nn.ReLU()
+<span class="c-kw">self</span>.fc2 = nn.Linear(hidden_dim, out_dim)
+<span class="c-kw">self</span>.dropout = nn.Dropout(<span class="c-num">0.2</span>)
+
+<span class="c-kw">def</span> <span class="c-fn">forward</span>(<span class="c-kw">self</span>, x):
+x = <span class="c-kw">self</span>.fc1(x)
+x = <span class="c-kw">self</span>.relu(x)
+x = <span class="c-kw">self</span>.dropout(x)
+x = <span class="c-kw">self</span>.fc2(x)
+<span class="c-kw">return</span> x <span class="c-com"># raw logits — no softmax (loss fn handles it)</span>
+
+model = MLP(<span class="c-num">10</span>, <span class="c-num">64</span>, <span class="c-num">3</span>)
+<span class="c-fn">print</span>(<span class="c-fn">sum</span>(p.numel() <span class="c-kw">for</span> p <span class="c-kw">in</span> model.parameters())) <span class="c-com"># total param count</span>
+
+<span class="c-com"># model(x) calls forward() automatically via __call__ — never call .forward() directly</span>
+out = model(torch.randn(<span class="c-num">5</span>, <span class="c-num">10</span>)) <span class="c-com"># (batch=5, in_dim=10) -> (5, 3)</span></code></pre>
+</div>
+<div class="callout warn">
+<span class="lbl">Common interview gotcha</span>
+Never call <code class="inline">model.forward(x)</code> directly — always call <code class="inline">model(x)</code>. The <code class="inline">__call__</code> method (inherited from <code class="inline">nn.Module</code>) runs hooks (like for quantization or distributed training) before/after forward — calling <code class="inline">.forward()</code> directly skips those silently.
+</div>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> train() vs eval() mode — silently breaks people constantly</h3>
+<p>Layers like <code class="inline">Dropout</code> and <code class="inline">BatchNorm</code> behave differently during training vs inference. Forgetting to switch modes is one of the most common silent-bug categories in PyTorch code.</p>
+<table class="cmp">
+<tr><th>Mode</th><th>Dropout</th><th>BatchNorm</th><th>When</th></tr>
+<tr><td class="k">model.train()</td><td>Active — randomly zeroes units</td><td>Uses batch statistics, updates running mean/var</td><td>Training loop</td></tr>
+<tr><td class="k">model.eval()</td><td>Disabled — passes through</td><td>Uses stored running mean/var, frozen</td><td>Validation, inference, serving</td></tr>
+</table>
+<div class="callout warn">
+<span class="lbl">Production bug pattern</span>
+Forgetting <code class="inline">model.eval()</code> before inference is a top-5 silent bug — predictions become non-deterministic (dropout randomness) and BatchNorm uses wrong statistics. Always pair with <code class="inline">torch.no_grad()</code> for inference.
+</div>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> Loss functions &amp; optimizers — know what each one assumes</h3>
+<div class="terms-grid">
+<div class="term"><div class="name">nn.CrossEntropyLoss</div><div class="def">Multi-class classification. Expects raw logits (NOT softmax output) + integer class labels. Internally applies log-softmax + NLL loss.</div></div>
+<div class="term"><div class="name">nn.BCEWithLogitsLoss</div><div class="def">Binary classification. Expects raw logits + float 0/1 labels. Numerically more stable than Sigmoid + BCELoss separately.</div></div>
+<div class="term"><div class="name">nn.MSELoss</div><div class="def">Regression. Mean squared error between prediction and target — same as Day 1's manual loss.</div></div>
+<div class="term"><div class="name">optim.SGD</div><div class="def">Vanilla gradient descent, optionally with momentum. Simple, used as baseline or when generalization matters more than speed.</div></div>
+<div class="term"><div class="name">optim.Adam</div><div class="def">Adaptive learning rate per parameter (momentum + RMSProp combined). Default choice for most deep learning — fast convergence.</div></div>
+<div class="term"><div class="name">optim.AdamW</div><div class="def">Adam with decoupled weight decay. The actual default for transformer fine-tuning — what you'd use touching ICPA-style models.</div></div>
+</div>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> The full training loop pattern — memorize this skeleton</h3>
+<p>This exact structure appears in nearly every PyTorch training script you'll ever read or write. Internalize it as a single unit.</p>
+<div class="code-block">
+<div class="code-head"><div class="fname">🐍 full_training_loop.py</div><div class="dots"><span></span><span></span><span></span></div></div>
+<pre><code><span class="c-kw">import</span> torch
+<span class="c-kw">import</span> torch.nn <span class="c-kw">as</span> nn
+<span class="c-kw">from</span> torch.utils.data <span class="c-kw">import</span> DataLoader, TensorDataset
+
+<span class="c-com"># 1. data — DataLoader handles batching, shuffling, parallel loading</span>
+X = torch.randn(<span class="c-num">1000</span>, <span class="c-num">10</span>)
+y = torch.randint(<span class="c-num">0</span>, <span class="c-num">3</span>, (<span class="c-num">1000</span>,))
+dataset = TensorDataset(X, y)
+loader = DataLoader(dataset, batch_size=<span class="c-num">32</span>, shuffle=<span class="c-kw">True</span>, num_workers=<span class="c-num">2</span>)
+
+<span class="c-com"># 2. model, loss, optimizer</span>
+device = torch.device(<span class="c-str">"cuda"</span> <span class="c-kw">if</span> torch.cuda.is_available() <span class="c-kw">else</span> <span class="c-str">"cpu"</span>)
+model = MLP(<span class="c-num">10</span>, <span class="c-num">64</span>, <span class="c-num">3</span>).to(device)
+criterion = nn.CrossEntropyLoss()
+optimizer = torch.optim.AdamW(model.parameters(), lr=<span class="c-num">1e-3</span>, weight_decay=<span class="c-num">0.01</span>)
+
+<span class="c-com"># 3. training loop</span>
+model.train()
+<span class="c-kw">for</span> epoch <span class="c-kw">in</span> <span class="c-fn">range</span>(<span class="c-num">10</span>):
+total_loss = <span class="c-num">0</span>
+<span class="c-kw">for</span> batch_x, batch_y <span class="c-kw">in</span> loader:
+batch_x, batch_y = batch_x.to(device), batch_y.to(device)
+
+optimizer.zero_grad() <span class="c-com"># clear old gradients</span>
+logits = model(batch_x) <span class="c-com"># forward pass</span>
+loss = criterion(logits, batch_y) <span class="c-com"># compute loss</span>
+loss.backward() <span class="c-com"># backward pass — fills .grad</span>
+optimizer.step() <span class="c-com"># update weights using gradients</span>
+
+total_loss += loss.item()
+<span class="c-fn">print</span>(<span class="c-str">f"epoch {epoch} avg_loss {total_loss/len(loader):.4f}"</span>)
+
+<span class="c-com"># 4. eval — note model.eval() + no_grad()</span>
+model.eval()
+<span class="c-kw">with</span> torch.no_grad():
+test_logits = model(X[:<span class="c-num">10</span>].to(device))
+preds = test_logits.argmax(dim=<span class="c-num">1</span>)
+
+<span class="c-com"># 5. save / load — this is what you'll actually do for serving (Day 4)</span>
+torch.save(model.state_dict(), <span class="c-str">"model.pt"</span>) <span class="c-com"># save WEIGHTS only (preferred)</span>
+model2 = MLP(<span class="c-num">10</span>, <span class="c-num">64</span>, <span class="c-num">3</span>)
+model2.load_state_dict(torch.load(<span class="c-str">"model.pt"</span>)) <span class="c-com"># must recreate architecture first</span></code></pre>
+</div>
+<div class="callout tip">
+<span class="lbl">Why state_dict, not the whole model</span>
+<code class="inline">torch.save(model, "model.pt")</code> pickles the entire class definition — brittle across code/version changes. <code class="inline">state_dict()</code> saves only the weight tensors as an ordered dict — portable, the production-standard approach, and what TorchServe/Triton expect.
+</div>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> Architectures you should recognize on sight</h3>
+<table class="cmp">
+<tr><th>Layer</th><th>Used for</th><th>One-line intuition</th></tr>
+<tr><td class="k">nn.Linear</td><td>Any tabular/dense transform</td><td>y = xW^T + b — a fully connected layer</td></tr>
+<tr><td class="k">nn.Conv2d</td><td>Images</td><td>Sliding filter detects local spatial patterns, shares weights across position</td></tr>
+<tr><td class="k">nn.LSTM / nn.GRU</td><td>Sequences (legacy)</td><td>Recurrent — processes tokens one at a time, maintains hidden state</td></tr>
+<tr><td class="k">nn.MultiheadAttention</td><td>Transformers</td><td>Each token attends to all others in parallel — what ICPA's stack runs on under the hood</td></tr>
+<tr><td class="k">nn.LayerNorm</td><td>Transformers</td><td>Normalizes across features per-sample (vs BatchNorm which normalizes across the batch)</td></tr>
+<tr><td class="k">nn.Embedding</td><td>Discrete tokens → vectors</td><td>Lookup table: integer ID → learned dense vector</td></tr>
+</table>
+<div class="callout bridge">
+<span class="lbl">Bridge to ICPA</span>
+You already understand attention conceptually from RAG/transformer fine-tuning work on ICPA. The new piece here is the raw mechanical layer: <code class="inline">nn.MultiheadAttention</code> takes Q, K, V tensors and is literally the layer Hugging Face's <code class="inline">transformers</code> library wraps. If asked "how does attention work" — you can now answer at both the conceptual level (you already had this) and the tensor-shape level (new).
+</div>
+</div>
+
+<div class="section">
+<h3 class="gap"><span class="tag">GAP</span> Core ML fundamentals — your flagged weak spot</h3>
+<p>Past mock interviews flagged weak core ML fundamentals relative to tooling knowledge. This is the highest-leverage 30 minutes of Day 2 — these come up regardless of which framework the interviewer asks about.</p>
+<div class="terms-grid">
+<div class="term"><div class="name">Overfitting</div><div class="def">Model memorizes training data noise instead of learning generalizable patterns. Symptom: train loss keeps dropping, val loss rises. Fix: dropout, weight decay, more data, early stopping.</div></div>
+<div class="term"><div class="name">Underfitting</div><div class="def">Model too simple to capture the pattern. Symptom: both train and val loss stay high. Fix: bigger model, more features, train longer.</div></div>
+<div class="term"><div class="name">Class imbalance</div><div class="def">Skewed label distribution (e.g. 95% "no escalation" in ICPA-style data) causes accuracy to be misleading. Fix: weighted loss (<code class="inline">class_weight</code> in CrossEntropyLoss), oversampling minority class, or F1/precision/recall instead of accuracy.</div></div>
+<div class="term"><div class="name">Data distribution shift</div><div class="def">Production data distribution diverges from training distribution over time (e.g. new insurance claim phrasing patterns). Causes silent accuracy decay — the reason ICPA-style systems need ongoing monitoring (RAGAS, drift detection).</div></div>
+<div class="term"><div class="name">Bias-variance tradeoff</div><div class="def">High bias = underfitting (wrong assumptions). High variance = overfitting (too sensitive to training data specifics). Model complexity trades one for the other.</div></div>
+<div class="term"><div class="name">Regularization</div><div class="def">Any technique that constrains model complexity to prevent overfitting: L2 weight decay, dropout, early stopping, data augmentation.</div></div>
+</div>
+<div class="qa">
+<div class="q">Your val loss is decreasing then starts increasing while train loss keeps dropping. What's happening and what do you do?</div>
+<div class="a">Classic overfitting — the model has stopped learning generalizable patterns and started memorizing training noise. Standard responses: early stopping (save checkpoint at lowest val loss), add/increase dropout, add weight decay, reduce model capacity, or get more training data.</div>
+</div>
+</div>
+
+<div class="exercise">
+<div class="ex-head">Lab 2.1 — Build and train a real classifier</div>
+<p>Generate a synthetic 3-class dataset, build the MLP above, train it for 20 epochs, plot train vs val loss, and identify whether it over/underfits. This single exercise touches nn.Module, DataLoader, loss/optimizer, train/eval mode, and the ML fundamentals gap — all in one sitting.</p>
+</div>
+
+<div class="day-end">— END DAY 2 — checkpoint: can you explain why eval() matters and what state_dict() actually saves? —</div>
+</div>
+<div class="wrap day" id="day3">
+<div class="day-header">
+<span class="day-num">DAY 3</span>
+<h2>Debugging, Real Data &amp; Transfer Learning</h2>
+</div>
+<p class="day-sub">Goal: this is the day that actually gets tested in interviews — not "do you know the API" but "can you debug broken code and reason about a real pipeline under time pressure."</p>
+<div class="day-meta">
+<span>⏱ ~6 hrs</span>
+<span>🎯 Outcome: fix 5 broken PyTorch snippets from memory, fine-tune a pretrained model</span>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> The PyTorch debugging checklist</h3>
+<p>When code throws or trains badly, walk this list in order — it covers ~90% of real-world bugs you'll hit, including in interview live-coding rounds.</p>
+<table class="cmp">
+<tr><th>#</th><th>Check</th><th>Symptom</th></tr>
+<tr><td class="k">1</td><td>Device mismatch</td><td><code class="inline">RuntimeError: Expected all tensors on same device</code></td></tr>
+<tr><td class="k">2</td><td>Shape mismatch</td><td><code class="inline">RuntimeError: size mismatch</code> in matmul/linear layers</td></tr>
+<tr><td class="k">3</td><td>Dtype mismatch</td><td>Silent wrong results, or <code class="inline">expected Float but got Long</code></td></tr>
+<tr><td class="k">4</td><td>Forgot zero_grad()</td><td>Loss explodes or behaves erratically across epochs</td></tr>
+<tr><td class="k">5</td><td>Forgot eval()/no_grad()</td><td>Inference is slow, non-deterministic, or OOMs</td></tr>
+<tr><td class="k">6</td><td>Loss fn / activation mismatch</td><td>CrossEntropyLoss fed softmax output instead of raw logits — double-softmax silently tanks accuracy</td></tr>
+<tr><td class="k">7</td><td>Learning rate too high/low</td><td>Loss is NaN (too high) or barely moves (too low)</td></tr>
+<tr><td class="k">8</td><td>Data not shuffled</td><td>Loss has periodic pattern matching batch order</td></tr>
+</table>
+<div class="exercise">
+<div class="ex-head">Lab 3.1 — Spot the bug (5 snippets)</div>
+<p>Each block below has exactly one bug from the checklist above. Identify it before scrolling to the fix — this format mirrors live debugging interview rounds closely.</p>
+<div class="code-block">
+<div class="code-head"><div class="fname">🐛 bug_1.py</div><div class="dots"><span></span><span></span><span></span></div></div>
+<pre><code>model = MLP(<span class="c-num">10</span>, <span class="c-num">64</span>, <span class="c-num">3</span>).to(<span class="c-str">"cuda"</span>)
+x = torch.randn(<span class="c-num">5</span>, <span class="c-num">10</span>) <span class="c-com"># bug: x never moved to cuda</span>
+out = model(x) <span class="c-com"># -> RuntimeError device mismatch</span></code></pre>
+</div>
+<div class="code-block">
+<div class="code-head"><div class="fname">🐛 bug_2.py</div><div class="dots"><span></span><span></span><span></span></div></div>
+<pre><code>criterion = nn.CrossEntropyLoss()
+logits = model(x)
+probs = torch.softmax(logits, dim=<span class="c-num">1</span>) <span class="c-com"># bug: CE loss wants raw logits</span>
+loss = criterion(probs, y) <span class="c-com"># silently trains worse, no error thrown</span></code></pre>
+</div>
+<div class="code-block">
+<div class="code-head"><div class="fname">🐛 bug_3.py</div><div class="dots"><span></span><span></span><span></span></div></div>
+<pre><code><span class="c-kw">for</span> batch_x, batch_y <span class="c-kw">in</span> loader:
+logits = model(batch_x)
+loss = criterion(logits, batch_y)
+loss.backward() <span class="c-com"># bug: no optimizer.zero_grad() before this</span>
+optimizer.step() <span class="c-com"># gradients accumulate across batches -> erratic loss</span></code></pre>
+</div>
+</div>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> Real data pipelines — Dataset, DataLoader, transforms</h3>
+<p>Production PyTorch never trains on data already sitting in a tensor. You subclass <code class="inline">Dataset</code> to handle loading/preprocessing lazily, and let <code class="inline">DataLoader</code> handle batching, shuffling, and parallel workers.</p>
+<div class="code-block">
+<div class="code-head"><div class="fname">🐍 custom_dataset.py</div><div class="dots"><span></span><span></span><span></span></div></div>
+<pre><code><span class="c-kw">from</span> torch.utils.data <span class="c-kw">import</span> Dataset, DataLoader
+
+<span class="c-kw">class</span> <span class="c-cls">ClaimsDataset</span>(Dataset):
+<span class="c-com"># mirrors how you'd load ICPA-style email/claim records</span>
+<span class="c-kw">def</span> <span class="c-fn">__init__</span>(<span class="c-kw">self</span>, texts, labels, tokenizer):
+<span class="c-kw">self</span>.texts = texts
+<span class="c-kw">self</span>.labels = labels
+<span class="c-kw">self</span>.tokenizer = tokenizer
+
+<span class="c-kw">def</span> <span class="c-fn">__len__</span>(<span class="c-kw">self</span>):
+<span class="c-kw">return</span> <span class="c-fn">len</span>(<span class="c-kw">self</span>.texts)
+
+<span class="c-kw">def</span> <span class="c-fn">__getitem__</span>(<span class="c-kw">self</span>, idx):
+<span class="c-com"># called lazily per-sample — keeps memory low for large datasets</span>
+encoding = <span class="c-kw">self</span>.tokenizer(<span class="c-kw">self</span>.texts[idx], truncation=<span class="c-kw">True</span>,
+padding=<span class="c-str">"max_length"</span>, max_length=<span class="c-num">128</span>,
+return_tensors=<span class="c-str">"pt"</span>)
+<span class="c-kw">return</span> {
+<span class="c-str">"input_ids"</span>: encoding[<span class="c-str">"input_ids"</span>].squeeze(<span class="c-num">0</span>),
+<span class="c-str">"attention_mask"</span>: encoding[<span class="c-str">"attention_mask"</span>].squeeze(<span class="c-num">0</span>),
+<span class="c-str">"label"</span>: torch.tensor(<span class="c-kw">self</span>.labels[idx])
+}
+
+loader = DataLoader(dataset, batch_size=<span class="c-num">16</span>, shuffle=<span class="c-kw">True</span>,
+num_workers=<span class="c-num">4</span>, pin_memory=<span class="c-kw">True</span>) <span class="c-com"># pin_memory speeds up GPU transfer</span></code></pre>
+</div>
+<div class="terms-grid">
+<div class="term"><div class="name">num_workers</div><div class="def">Parallel subprocess count for data loading. 0 = main process only (slow). Too high causes overhead/contention — tune empirically, often 4-8.</div></div>
+<div class="term"><div class="name">pin_memory</div><div class="def">Allocates data in page-locked host memory for faster CPU→GPU transfer. Free win when training on GPU, no downside on CPU-only.</div></div>
+<div class="term"><div class="name">collate_fn</div><div class="def">Custom function controlling how individual samples merge into a batch — needed when samples have variable length (e.g. unpadded sequences).</div></div>
+<div class="term"><div class="name">drop_last</div><div class="def">Drops the final incomplete batch if dataset size isn't divisible by batch_size. Matters for BatchNorm stability with small final batches.</div></div>
+</div>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> Transfer learning &amp; fine-tuning — the part you'll actually use</h3>
+<p>You will almost never train a model from scratch in production. You'll load a pretrained model (Hugging Face) and fine-tune it — exactly the territory ICPA already lives in conceptually. This is the PyTorch-mechanics version of what you already know.</p>
+<div class="code-block">
+<div class="code-head"><div class="fname">🐍 finetune_pretrained.py</div><div class="dots"><span></span><span></span><span></span></div></div>
+<pre><code><span class="c-kw">from</span> transformers <span class="c-kw">import</span> AutoModel, AutoTokenizer
+<span class="c-kw">import</span> torch.nn <span class="c-kw">as</span> nn
+
+tokenizer = AutoTokenizer.from_pretrained(<span class="c-str">"distilbert-base-uncased"</span>)
+backbone = AutoModel.from_pretrained(<span class="c-str">"distilbert-base-uncased"</span>)
+
+<span class="c-kw">class</span> <span class="c-cls">ClaimClassifier</span>(nn.Module):
+<span class="c-kw">def</span> <span class="c-fn">__init__</span>(<span class="c-kw">self</span>, backbone, num_classes, freeze_backbone=<span class="c-kw">False</span>):
+<span class="c-fn">super</span>().__init__()
+<span class="c-kw">self</span>.backbone = backbone
+<span class="c-kw">if</span> freeze_backbone:
+<span class="c-kw">for</span> param <span class="c-kw">in</span> <span class="c-kw">self</span>.backbone.parameters():
+param.requires_grad = <span class="c-kw">False</span> <span class="c-com"># freeze — only train the new head</span>
+<span class="c-kw">self</span>.classifier = nn.Linear(backbone.config.hidden_size, num_classes)
+
+<span class="c-kw">def</span> <span class="c-fn">forward</span>(<span class="c-kw">self</span>, input_ids, attention_mask):
+out = <span class="c-kw">self</span>.backbone(input_ids=input_ids, attention_mask=attention_mask)
+pooled = out.last_hidden_state[:, <span class="c-num">0</span>, :] <span class="c-com"># [CLS] token representation</span>
+<span class="c-kw">return</span> <span class="c-kw">self</span>.classifier(pooled)
+
+model = ClaimClassifier(backbone, num_classes=<span class="c-num">5</span>, freeze_backbone=<span class="c-kw">True</span>)
+<span class="c-com"># only classifier head has requires_grad=True now — much faster, less data needed</span></code></pre>
+</div>
+<table class="cmp">
+<tr><th>Strategy</th><th>When</th><th>Tradeoff</th></tr>
+<tr><td class="k">Freeze backbone, train head only</td><td>Small dataset, similar domain</td><td>Fast, low risk of overfitting, but limited adaptation</td></tr>
+<tr><td class="k">Full fine-tune (all layers)</td><td>Larger dataset, different domain</td><td>Best accuracy ceiling, needs more data + compute, risk of catastrophic forgetting</td></tr>
+<tr><td class="k">LoRA / PEFT</td><td>Large model, limited compute</td><td>Trains small adapter matrices instead of full weights — your existing PEFT knowledge from the reference guide applies directly here</td></tr>
+<tr><td class="k">Discriminative LR</td><td>Full fine-tune, want stability</td><td>Lower LR for early/pretrained layers, higher LR for new head</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3 class="gap"><span class="tag">GAP</span> Behavioral framing for PyTorch/ML questions</h3>
+<p>Your flagged pattern: technical answers lead with debugging detail instead of stakeholder impact. Apply that correction here specifically.</p>
+<div class="qa">
+<div class="q">"Tell me about a time you trained or fine-tuned a model."</div>
+<div class="a">Lead with the business problem (German insurance email triage bottleneck), then the constraint that shaped the technical choice (GDPR/data residency ruled out external LLM calls for most traffic), then the result (RAGAS faithfulness 72%→91%, escalation 40%→12%). Mention the PyTorch/transformer mechanics only if asked to go deeper — don't open with them.</div>
+</div>
+<div class="qa">
+<div class="q">"How would you debug a model that's performing worse in production than in testing?"</div>
+<div class="a">Structure: (1) confirm it's not a serving bug first — check eval mode, preprocessing parity between train/serve; (2) check for data distribution shift — is production input distribution different from training data; (3) check for label leakage in original training/eval split; (4) check class imbalance interacting with the production traffic mix. This shows the ML-fundamentals gap is closed, not just tooling fluency.</div>
+</div>
+</div>
+
+<div class="day-end">— END DAY 3 — checkpoint: fix all 5 bugs in Lab 3.1 without looking, in under 5 minutes total —</div>
+</div>
+<div class="wrap day" id="day4">
+<div class="day-header">
+<span class="day-num">DAY 4</span>
+<h2>Serving at 10K+ QPS — Where PyTorch Meets Your Actual Job</h2>
+</div>
+<p class="day-sub">Goal: this is the day most "learn PyTorch" guides skip entirely, and it's the one most relevant to SanDisk. A trained <code class="inline">.pt</code> file is not a production service. Here's everything between "model works in a notebook" and "model serves 10K req/sec from a Go backend on GCP."</p>
+<div class="day-meta">
+<span>⏱ ~6-7 hrs</span>
+<span>🎯 Outcome: explain the full serving stack and where your Go/gRPC 10K RPS service fits relative to it</span>
+</div>
+
+<div class="callout bridge">
+<span class="lbl">Critical framing — read this first</span>
+Your existing <b>Go/gRPC telecom microservice handling 10K+ RPS</b> is a <i>generic high-throughput request handler</i> — it doesn't run model inference. The "10K QPS" question in a SanDisk interview is almost certainly about either (a) that Go service's concurrency design, which you already have a strong answer for, or (b) a hypothetical "how would you serve an ML model at this scale" systems-design question — which is what this entire day prepares you for. <b>Do not conflate the two services</b> the same way you corrected the ICPA throughput numbers — keep them as separate, clean talking points.
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> Why inference is a different problem than training</h3>
+<p>Training optimizes for throughput over hours/days with large batches and full gradient computation. Serving optimizes for <b>p99 latency</b> under unpredictable concurrent load, often with batch size 1. The engineering problem inverts.</p>
+<table class="cmp">
+<tr><th></th><th>Training</th><th>Inference/Serving</th></tr>
+<tr><td class="k">Optimizes for</td><td>Throughput, convergence</td><td>Latency (p50/p99), throughput under concurrency</td></tr>
+<tr><td class="k">Batch size</td><td>Large, fixed, chosen by you</td><td>Small/variable, often 1, determined by traffic</td></tr>
+<tr><td class="k">Gradient computation</td><td>Required (backward pass)</td><td>Never — always <code class="inline">torch.no_grad()</code></td></tr>
+<tr><td class="k">Precision</td><td>FP32 or mixed (FP16/BF16) for stability</td><td>Can aggressively quantize (INT8, even INT4) — accuracy/speed tradeoff</td></tr>
+<tr><td class="k">Failure mode</td><td>Bad model</td><td>Bad model AND a slow/down service — an SRE problem layered on an ML problem</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> The four levers that get you to high QPS</h3>
+
+<div class="terms-grid">
+<div class="term"><div class="name">1. Dynamic batching</div><div class="def">Server-side: incoming requests within a short window (e.g. 5-10ms) get grouped into one batch before the forward pass. GPU throughput scales far better with batch size than per-request compute does — this is the single biggest lever.</div></div>
+<div class="term"><div class="name">2. Quantization</div><div class="def">Reduce weight/activation precision: FP32 → FP16/BF16 (~2x speedup, minimal accuracy loss) or → INT8 (~4x speedup, small accuracy hit). <code class="inline">torch.quantization</code> or <code class="inline">bitsandbytes</code> handle this.</div></div>
+<div class="term"><div class="name">3. Model compilation / export</div><div class="def">Convert from eager-mode PyTorch to an optimized graph format: <code class="inline">torch.compile()</code> (PyTorch 2.x, JIT-compiles the graph) or export to ONNX for a runtime-agnostic optimized format.</div></div>
+<div class="term"><div class="name">4. Horizontal scaling</div><div class="def">Multiple model replicas behind a load balancer, autoscaled by request queue depth or GPU utilization — this is the part that's pure infra, and exactly your existing skill set (KEDA, GKE).</div></div>
+</div>
+
+<div class="code-block">
+<div class="code-head"><div class="fname">🐍 inference_optimized.py</div><div class="dots"><span></span><span></span><span></span></div></div>
+<pre><code><span class="c-kw">import</span> torch
+
+model.eval()
+model = model.to(<span class="c-str">"cuda"</span>)
+
+<span class="c-com"># lever 2: quantize to fp16 for inference</span>
+model = model.half() <span class="c-com"># FP32 -> FP16, ~2x speedup on GPU</span>
+
+<span class="c-com"># lever 3: compile the graph (PyTorch 2.x)</span>
+model = torch.compile(model) <span class="c-com"># JIT-compiles, fuses ops, big latency win after warmup</span>
+
+<span class="c-com"># the actual inference call — note BOTH no_grad and eval</span>
+<span class="c-kw">with</span> torch.no_grad():
+<span class="c-kw">with</span> torch.autocast(device_type=<span class="c-str">"cuda"</span>, dtype=torch.float16):
+output = model(batch_input) <span class="c-com"># mixed precision context, extra safety</span></code></pre>
+</div>
+
+<div class="callout warn">
+<span class="lbl">Cold-start trap</span>
+<code class="inline">torch.compile()</code> has a slow first call (graph tracing/compilation) — typically seconds. On autoscaled infra (GKE pods scaling from zero, Cloud Run cold starts), this directly hurts p99 latency for the first requests hitting a new replica. Standard fix: a warmup pass with dummy input immediately after model load, before the pod is marked ready for traffic.
+</div>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> ONNX — the universal export format</h3>
+<p>ONNX (Open Neural Network Exchange) converts a PyTorch model into a framework-agnostic graph that runs in optimized runtimes (ONNX Runtime, TensorRT) — often faster than native PyTorch, and crucially, <b>callable from Go</b> without a Python process in the loop.</p>
+<div class="code-block">
+<div class="code-head"><div class="fname">🐍 export_onnx.py</div><div class="dots"><span></span><span></span><span></span></div></div>
+<pre><code><span class="c-kw">import</span> torch
+
+dummy_input = torch.randn(<span class="c-num">1</span>, <span class="c-num">10</span>) <span class="c-com"># batch=1 example matching real input shape</span>
+
+torch.onnx.export(
+model, dummy_input, <span class="c-str">"model.onnx"</span>,
+input_names=[<span class="c-str">"input"</span>], output_names=[<span class="c-str">"output"</span>],
+dynamic_axes={<span class="c-str">"input"</span>: {<span class="c-num">0</span>: <span class="c-str">"batch_size"</span>}, <span class="c-str">"output"</span>: {<span class="c-num">0</span>: <span class="c-str">"batch_size"</span>}}
+) <span class="c-com"># dynamic_axes lets batch size vary at inference time</span></code></pre>
+</div>
+<div class="callout bridge">
+<span class="lbl">This is the bridge to your Go role</span>
+Once exported to ONNX, a Go service can run inference via <code class="inline">onnxruntime-go</code> bindings — no Python runtime needed in the hot path at all. This is the realistic architecture for "AI agent orchestration infrastructure on GCP" with a Go backend: Go owns request handling, batching, and orchestration logic; the model itself runs through ONNX Runtime or calls out to a dedicated Python-based serving layer (TorchServe/Triton) over gRPC.
+</div>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> Serving frameworks — know what each one is for</h3>
+<table class="cmp">
+<tr><th>Tool</th><th>What it is</th><th>When you'd reach for it</th></tr>
+<tr><td class="k">TorchServe</td><td>PyTorch's own model server</td><td>Pure PyTorch shops, REST/gRPC endpoints out of the box, built-in batching</td></tr>
+<tr><td class="k">NVIDIA Triton</td><td>Multi-framework inference server</td><td>Mixed PyTorch/ONNX/TensorRT models, the most common production choice at scale, strong dynamic batching</td></tr>
+<tr><td class="k">ONNX Runtime</td><td>Lightweight inference engine</td><td>Embed directly in a Go/C++/Java service — no separate model-serving process</td></tr>
+<tr><td class="k">vLLM</td><td>LLM-specific serving</td><td>Specifically for autoregressive LLM generation — continuous batching, paged attention. Relevant if SanDisk's "agent orchestration" calls an LLM</td></tr>
+<tr><td class="k">Vertex AI Endpoints</td><td>GCP managed serving</td><td>Fully managed autoscaling, integrates with GCP IAM/VPC — likely what a GCP-native shop reaches for first</td></tr>
+</table>
+</div>
+
+<div class="section">
+<h3><span class="tag">CORE</span> The actual architecture for "10K QPS, Go backend, GCP, AI orchestration"</h3>
+<p>This is the system-design answer you should be able to draw on a whiteboard.</p>
+<div class="code-block">
+<div class="code-head"><div class="fname">📐 architecture.txt</div><div class="dots"><span></span><span></span><span></span></div></div>
+<pre><code>Client requests (10K QPS)
+│
+▼
+[Go service — gin/gRPC] ◄── your core competency: concurrency, worker pools,
+│ context cancellation, connection pooling
+│ (orchestration logic: routing, retries, caching, circuit breaking)
+▼
+[Semantic cache check] ──── cache hit (~80-95% in ICPA-style systems) ──► return immediately, NO model call
+│ cache miss
+▼
+[Triton / TorchServe / Vertex AI Endpoint] ◄── dynamic batching happens HERE
+│ (GKE node pool with GPU, autoscaled via KEDA on queue depth)
+▼
+[Model forward pass — quantized, compiled, batched]
+│
+▼
+Response streams back through Go service to client</code></pre>
+</div>
+<div class="callout tip">
+<span class="lbl">Key insight for the interview</span>
+The reason 10K QPS is achievable isn't that the model runs 10K times a second — it's that <b>caching + batching dramatically reduce actual model invocations</b>. Your own ICPA architecture already proves this exact pattern (~85% Redis semantic cache hit rate, ~95% of traffic resolved without external LLM cost). You're not learning a new concept here — you're learning the vocabulary to describe a pattern you already built.
+</div>
+</div>
+
+<div class="section">
+<h3 class="gap"><span class="tag">GAP</span> Go-specific serving concerns to rehearse</h3>
+<ul class="checklist">
+<li><b>Goroutine pool sizing for inference calls</b> — unbounded goroutines fanning out to a model server will overwhelm it; use a bounded worker pool or semaphore pattern.</li>
+<li><b>Context deadlines</b> — every model-serving call needs a <code class="inline">context.WithTimeout</code>; a hung inference call shouldn't hang the whole request chain.</li>
+<li><b>gRPC streaming vs unary</b> — for LLM token generation specifically, streaming responses (server-streaming gRPC) matter for perceived latency even if total time is similar.</li>
+<li><b>Circuit breaking</b> — if the model server degrades, the Go layer should fail fast / fall back rather than queueing requests indefinitely.</li>
+<li><b>Connection pooling to the inference backend</b> — gRPC connection reuse matters at this QPS; cold connection setup per-request would dominate latency.</li>
+</ul>
+</div>
+
+<div class="exercise">
+<div class="ex-head">Lab 4.1 — End-to-end: train → export → reason about serving</div>
+<p>Take the MLP from Day 2, export it to ONNX, and write out (in plain English, no code needed) the answer to: "If this model needs to serve 10K QPS with p99 latency under 50ms, what are the three things you'd do first, in order?" Practice saying the answer out loud in under 90 seconds — that's your interview answer.</p>
+</div>
+
+<div class="day-end">— END DAY 4 — checkpoint: can you draw the architecture diagram above from memory and explain each box? —</div>
+</div>
+<div class="wrap day" id="terms">
+<div class="day-header">
+<span class="day-num">REF</span>
+<h2>Full Glossary — Key Terms You Should Know Cold</h2>
+</div>
+<p class="day-sub">Every term across all 4 days, in one scannable list. Use this the morning of the interview.</p>
+
+<div class="section">
+<h3><span class="tag">L1</span> Tensor &amp; Autograd Fundamentals</h3>
+<div class="terms-grid">
+<div class="term"><div class="name">Tensor</div><div class="def">N-dimensional array with device placement + gradient tracking capability.</div></div>
+<div class="term"><div class="name">requires_grad</div><div class="def">Flag marking a tensor for gradient tracking in the computation graph.</div></div>
+<div class="term"><div class="name">Computation graph</div><div class="def">Dynamic graph of operations built as forward pass executes; PyTorch is "define-by-run."</div></div>
+<div class="term"><div class="name">backward()</div><div class="def">Triggers reverse-mode automatic differentiation through the graph.</div></div>
+<div class="term"><div class="name">.grad</div><div class="def">Attribute holding the accumulated gradient after backward().</div></div>
+<div class="term"><div class="name">zero_grad()</div><div class="def">Clears accumulated gradients — must be called each training step.</div></div>
+<div class="term"><div class="name">torch.no_grad()</div><div class="def">Context manager disabling graph construction — used for inference.</div></div>
+<div class="term"><div class="name">detach()</div><div class="def">Returns a tensor sharing data but removed from the computation graph.</div></div>
+<div class="term"><div class="name">Leaf tensor</div><div class="def">A tensor created directly (not from an operation) with requires_grad=True — gradients accumulate here.</div></div>
+<div class="term"><div class="name">Broadcasting</div><div class="def">Implicit shape expansion enabling element-wise ops on different-shaped tensors.</div></div>
+</div>
+</div>
+
+<div class="section">
+<h3><span class="tag">L2</span> Model Building</h3>
+<div class="terms-grid">
+<div class="term"><div class="name">nn.Module</div><div class="def">Base class for all models/layers; bundles parameters + forward logic.</div></div>
+<div class="term"><div class="name">forward()</div><div class="def">Defines the computation; called implicitly via model(x), never directly.</div></div>
+<div class="term"><div class="name">state_dict()</div><div class="def">Ordered dict of all learnable parameters — the standard save/load format.</div></div>
+<div class="term"><div class="name">model.train() / .eval()</div><div class="def">Toggles behavior of Dropout/BatchNorm between training and inference modes.</div></div>
+<div class="term"><div class="name">Parameters vs Buffers</div><div class="def">Parameters are learned (weights); buffers are not (e.g. BatchNorm running mean) but still saved in state_dict.</div></div>
+<div class="term"><div class="name">nn.Sequential</div><div class="def">Convenience container chaining layers in order without writing a custom forward().</div></div>
+<div class="term"><div class="name">Activation functions</div><div class="def">ReLU, GELU, Sigmoid, Tanh — introduce non-linearity between linear layers.</div></div>
+</div>
+</div>
+
+<div class="section">
+<h3><span class="tag">L3</span> Training Mechanics</h3>
+<div class="terms-grid">
+<div class="term"><div class="name">Loss function</div><div class="def">Scalar measuring prediction error; what backward() differentiates.</div></div>
+<div class="term"><div class="name">Optimizer</div><div class="def">Algorithm updating parameters using gradients (SGD, Adam, AdamW).</div></div>
+<div class="term"><div class="name">Learning rate</div><div class="def">Step size for parameter updates; the single most impactful hyperparameter.</div></div>
+<div class="term"><div class="name">LR scheduler</div><div class="def">Adjusts learning rate over training (e.g. cosine decay, warmup) — common in transformer fine-tuning.</div></div>
+<div class="term"><div class="name">Epoch / batch / iteration</div><div class="def">Epoch = full dataset pass; batch = subset processed per step; iteration = one batch's forward+backward+update.</div></div>
+<div class="term"><div class="name">Gradient clipping</div><div class="def">Caps gradient magnitude to prevent exploding gradients — common in RNN/transformer training.</div></div>
+<div class="term"><div class="name">Gradient accumulation</div><div class="def">Summing gradients over several mini-batches before stepping, simulating a larger batch under memory limits.</div></div>
+<div class="term"><div class="name">Mixed precision</div><div class="def">Training with FP16/BF16 for speed while keeping some ops in FP32 for stability (via torch.autocast).</div></div>
+</div>
+</div>
+
+<div class="section">
+<h3><span class="tag">L4</span> Serving &amp; Production</h3>
+<div class="terms-grid">
+<div class="term"><div class="name">Inference / serving</div><div class="def">Running a trained model on new data to produce predictions in production.</div></div>
+<div class="term"><div class="name">Dynamic batching</div><div class="def">Server groups concurrent requests into one forward pass to improve GPU utilization.</div></div>
+<div class="term"><div class="name">Quantization</div><div class="def">Reducing numeric precision of weights/activations (FP32→FP16/INT8) for speed.</div></div>
+<div class="term"><div class="name">torch.compile()</div><div class="def">PyTorch 2.x JIT compiler that fuses operations into an optimized graph.</div></div>
+<div class="term"><div class="name">ONNX</div><div class="def">Framework-agnostic model export format enabling inference outside Python (e.g. from Go).</div></div>
+<div class="term"><div class="name">TorchServe / Triton</div><div class="def">Dedicated model-serving frameworks handling batching, versioning, and protocol endpoints.</div></div>
+<div class="term"><div class="name">p50 / p99 latency</div><div class="def">Median / 99th-percentile response time — p99 is what SLAs are usually built around.</div></div>
+<div class="term"><div class="name">QPS / RPS</div><div class="def">Queries/Requests per second — the throughput metric serving infra is sized against.</div></div>
+<div class="term"><div class="name">Cold start</div><div class="def">Latency penalty when a new replica/pod loads the model or compiles the graph for the first time.</div></div>
+</div>
+</div>
+
+<div class="section" id="gaps">
+<h3 class="gap"><span class="tag">GAPS</span> Your Personal Gap Checklist — Verify Before Interview</h3>
+<ul class="checklist">
+<li><b>Core ML fundamentals:</b> overfitting/underfitting, class imbalance, bias-variance tradeoff, data distribution shift — flagged weak in past mock interviews, addressed Day 2.</li>
+<li><b>PyTorch mechanics under Hugging Face abstractions:</b> you know transformers conceptually; now you can also explain the underlying nn.Module/tensor layer — Day 2-3.</li>
+<li><b>Go ↔ Python serving boundary:</b> how a Go orchestration service actually calls a PyTorch/ONNX model in production — Day 4, your biggest net-new gap.</li>
+<li><b>GCP serving equivalents</b> for your AWS/Azure-native instincts (Vertex AI Endpoints, GKE GPU node pools) — Day 1 and Day 4.</li>
+<li><b>Behavioral framing:</b> lead with stakeholder/business impact before technical debugging detail — Day 3, a previously flagged pattern.</li>
+<li><b>Keep ICPA metrics clean:</b> ~5K emails/day peak (not 50K), 10K RPS belongs only to the separate Go/gRPC telecom service, never conflate the two in conversation.</li>
+</ul>
+</div>
+
+</div>
+
+<div class="forge-footer">
+built for the SanDisk SDE2 transition — Go backend × AI agent orchestration on GCP<br>
+ICPA stays your anchor story. PyTorch is the new tool in the belt, not a new identity.
+</div>
+
+</body>
+</html>
